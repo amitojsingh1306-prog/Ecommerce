@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | EcoPro</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Wordmark font for "EcoPro" -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --eco-green: #1b5e20;
+            --eco-green-2: #2e7d32;
+            --eco-green-3: #43a047;
+            --eco-bg: #e6f5ea;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background-color: var(--eco-bg);
+            color: #0f2a1c;
+            line-height: 1.6;
+        }
+
+        /* Header stays white */
+        #header {
+            background-color: #fff;
+            padding: 10px 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Text wordmark (replaces image logo) */
+        .wordmark {
+            font-family: "Dancing Script", cursive;
+            font-weight: 700;
+            font-size: 34px;
+            line-height: 1;
+            color: #111;
+            /* black text as in your navbar */
+            letter-spacing: 0.5px;
+            /* subtle spacing */
+            text-decoration: none;
+            /* ensure no underline on the wordmark */
+            display: inline-block;
+        }
+
+        #navbar {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        #navbar li a {
+            text-decoration: none;
+            color: #111;
+            font-weight: 500;
+            position: relative;
+            transition: .3s;
+        }
+
+        #navbar li a:hover,
+        #navbar li a.active {
+            color: var(--eco-green-2);
+        }
+
+        /* Remove the active underline bar */
+        #navbar li a.active::after {
+            content: none;
+        }
+
+        /* Contact header */
+        #page-header.contact-header {
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(180deg, var(--eco-green-3), var(--eco-green));
+            padding: 60px 20px;
+        }
+
+        #page-header h2 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        #page-header p {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        /* Contact grid */
+        .contact-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .05);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info h3 {
+            color: var(--eco-green-2);
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cce8d1;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            background: #f9fff9;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            border-color: var(--eco-green-3);
+            outline: none;
+            box-shadow: 0 0 0 3px #c3f0d0;
+            background: #fff;
+        }
+
+        button {
+            background: var(--eco-green-2);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        button:hover {
+            background: var(--eco-green-3);
+        }
+
+        /* Map section */
+        .map-section {
+            max-width: 1100px;
+            margin: 20px auto 60px;
+            padding: 0 5vw;
+        }
+
+        .map-card {
+            background: #fff;
+            border: 1px solid #e3f3e8;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .05);
+            padding: 18px 18px 8px;
+        }
+
+        .map-title {
+            margin: 0 0 12px;
+            color: var(--eco-green-2);
+            font-size: 20px;
+        }
+
+        .map-embed {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            /* 16:9 responsive ratio */
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+        }
+
+        .map-embed iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #fff;
+            padding: 20px;
+            text-align: center;
+            color: var(--eco-green);
+            border-top: 1px solid #d8f5e5;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <section id="header">
+        <!-- Text wordmark (no underline) -->
+        <a href="#" class="wordmark">EcoPro</a>
+
+        <ul id="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a class="active" href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </section>
+
+    <!-- Page Header -->
+    <section id="page-header" class="contact-header">
+        <h2>#ContactUs</h2>
+        <p>We’d love to hear from you — reach out anytime!</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-container">
+        <div class="contact-info">
+            <h3>Get in Touch</h3>
+            <p>📞 <strong>Phone:</strong> +91 89250 28885</p>
+            <p>📞 <strong>Phone:</strong> +91 73389 09347</p>
+            <p>📞 <strong>Phone:</strong> +91 63010 83490</p>
+
+            <!-- Kept your display text, fixed the href so it mails the same address shown -->
+            <p>✉️ <strong>Email:</strong> <a href="mailto:as6210@srmist.edu.in">as6210@srmist.edu.in</a></p>
+
+            <p>📍 <strong>Address:</strong> SRM Kattankulathur (SRM KTR), Tamil Nadu, India</p>
+
+            <h3 style="margin-top:30px;">Business Hours</h3>
+            <p>Mon – Fri: 9:00 AM – 6:00 PM</p>
+            <p>Sat – Sun: Closed</p>
+        </div>
+
+        <form id="contact-form" action="mailto:as6210@srmist.edu.in" method="post" enctype="text/plain">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Full Name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Type your message..." required></textarea>
+
+            <button type="submit">Send Message</button>
+            <p id="form-status" style="margin-top:10px; display:none;"></p>
+        </form>
+    </section>
+
+    <!-- Google Maps (SRM KTR) -->
+    <section class="map-section">
+        <div class="map-card">
+            <h3 class="map-title">Find us at SRM Kattankulathur (SRM KTR)</h3>
+            <div class="map-embed">
+                <iframe src="https://www.google.com/maps?q=SRM%20Kattankulathur%20Campus&output=embed" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 EcoPro. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /* For mailto we don't prevent default; just show a tiny hint */
+        const form = document.getElementById("contact-form");
+        const status = document.getElementById("form-status");
+        form.addEventListener("submit", () => {
+            setTimeout(() => {
+                if (status) {
+                    status.style.display = "block";
+                    status.style.color = "#1b5e20";
+                    status.textContent = "Opening your email app…";
+                }
+            }, 50);
+        });
+    </script>
+</body>
+
+</html>
