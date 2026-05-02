@@ -1,0 +1,23 @@
+[
+  {
+    "user_id": "user_42",
+    "product_id": "pro3",
+    "name": "Rustic Bloom Shirt",
+    "price": 20,
+    "quantity": 8
+  },
+  {
+    "user_id": "user_42",
+    "product_id": "pro1",
+    "name": "Tropical Vibe Shirt",
+    "price": 78,
+    "quantity": 1
+  },
+  {
+    "user_id": "user_42",
+    "product_id": "pro2",
+    "name": "Palm Whisper Shirt",
+    "price": 50,
+    "quantity": 2
+  }
+]
